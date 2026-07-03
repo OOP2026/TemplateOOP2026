@@ -1,6 +1,6 @@
 package model;
 
-import java.util.Date;
+import java.time.LocalDate; // FIX: Aggiornata la libreria della data
 
 /**
  * Rappresenta lo Studente iscritto all'università.
@@ -40,11 +40,11 @@ public class Studente extends Utente {
      *
      * @param relatore      il Docente che farà da supervisore
      * @param tirocinio     l'argomento del tirocinio scelto
-     * @param dataRichiesta la data in cui viene generata la domanda
+     * @param dataRichiesta la data in cui viene generata la domanda (usando LocalDate)
      * @return la richiesta formale appena creata (con stato di default IN_ATTESA)
      */
     @SuppressWarnings("java:S106")
-    public RichiestaTirocinio richiediTirocinio(Docente relatore, Tirocinio tirocinio, Date dataRichiesta) {
+    public RichiestaTirocinio richiediTirocinio(Docente relatore, Tirocinio tirocinio, LocalDate dataRichiesta) {
         // Log di console per confermare la corretta generazione del modello in memoria
         System.out.println("Creazione richiesta di tirocinio con ID: " + tirocinio.getId() + " inviata al docente con SSN: " + relatore.getSsn());
 
@@ -73,11 +73,11 @@ public class Studente extends Utente {
      * @param studente         il candidato che si prenota
      * @param tesi             l'elaborato finale da discutere
      * @param seduta           la seduta di laurea selezionata
-     * @param dataPrenotazione la data in cui avviene la registrazione a sistema
+     * @param dataPrenotazione la data in cui avviene la registrazione a sistema (usando LocalDate)
      * @return l'oggetto PrenotazioneLaurea completo
      */
     @SuppressWarnings("java:S106")
-    public PrenotazioneLaurea prenotaSedutaLaurea(Studente studente, Tesi tesi, SedutaDiLaurea seduta, Date dataPrenotazione) {
+    public PrenotazioneLaurea prenotaSedutaLaurea(Studente studente, Tesi tesi, SedutaDiLaurea seduta, LocalDate dataPrenotazione) {
         System.out.println("Prenotazione alla seduta con codice " + seduta.getCodice() + " effettuata in data: " + dataPrenotazione);
 
         return new PrenotazioneLaurea(studente, tesi, seduta, dataPrenotazione);

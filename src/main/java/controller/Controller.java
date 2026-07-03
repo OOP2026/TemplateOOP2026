@@ -5,6 +5,7 @@ import implementazionedao.*;
 import model.*;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.ZoneId; // FIX SONAR: Importiamo ZoneId per specificare il fuso orario
 import java.util.ArrayList;
 import java.util.List;
 
@@ -194,7 +195,8 @@ public class Controller {
      */
     public void studenteRichiediTirocinio(String ssnRelatore, int idTirocinio) throws SQLException {
         if (utenteLoggato instanceof Studente) {
-            tirocinioDao.richiediTirocinioDB(LocalDate.now(), utenteLoggato.getUsername(), ssnRelatore, idTirocinio);
+            // FIX SONAR: Specifichiamo esplicitamente il fuso orario di sistema
+            tirocinioDao.richiediTirocinioDB(LocalDate.now(ZoneId.systemDefault()), utenteLoggato.getUsername(), ssnRelatore, idTirocinio);
         }
     }
 
@@ -205,7 +207,8 @@ public class Controller {
      */
     public void studentePrenotaSeduta(String codiceSeduta) throws SQLException {
         if (utenteLoggato instanceof Studente) {
-            tesiDao.prenotaSedutaDB(LocalDate.now(), utenteLoggato.getUsername(), codiceSeduta);
+            // FIX SONAR: Specifichiamo esplicitamente il fuso orario di sistema
+            tesiDao.prenotaSedutaDB(LocalDate.now(ZoneId.systemDefault()), utenteLoggato.getUsername(), codiceSeduta);
         }
     }
 

@@ -1,7 +1,7 @@
 package model;
 
+import java.time.LocalDate; // FIX: Import aggiornato alla libreria moderna di Java
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -13,7 +13,7 @@ import java.util.List;
 public class SedutaDiLaurea {
 
     /** La data ufficiale in cui si svolge la seduta. */
-    private Date data;
+    private LocalDate data; // FIX: Variabile aggiornata a LocalDate
 
     /** L'orario di inizio delle discussioni. */
     private String ora;
@@ -35,12 +35,12 @@ public class SedutaDiLaurea {
      * Inizializza i dettagli logistici e prepara due liste vuote per accogliere
      * i futuri membri della commissione e gli studenti prenotati.
      *
-     * @param data   il giorno della seduta
+     * @param data   il giorno della seduta (usando LocalDate)
      * @param ora    l'orario di inizio
      * @param luogo  il posto fisico o virtuale dell'evento
      * @param codice il codice identificativo univoco
      */
-    public SedutaDiLaurea(Date data, String ora, String luogo, String codice) {
+    public SedutaDiLaurea(LocalDate data, String ora, String luogo, String codice) {
         this.data = data;
         this.ora = ora;
         this.luogo = luogo;
@@ -55,11 +55,11 @@ public class SedutaDiLaurea {
     // --- GETTER & SETTER ---
     // Metodi standard per leggere o modificare le proprietà della seduta e le relative liste correlate.
 
-    public Date getData() {
+    public LocalDate getData() {
         return data;
     }
 
-    public void setData(Date data) {
+    public void setData(LocalDate data) {
         this.data = data;
     }
 

@@ -1,6 +1,6 @@
 package model;
 
-import java.util.Date;
+import java.time.LocalDate; // FIX: Importiamo la moderna libreria di Java 8+
 
 /**
  * Rappresenta il Coordinatore del corso di laurea.
@@ -35,14 +35,14 @@ public class Coordinatore extends Docente {
      * Questo metodo si occupa di istanziare l'oggetto in memoria RAM.
      * Il salvataggio permanente sul database viene invece gestito dal Controller.
      *
-     * @param data   la data in cui si terrà la seduta
+     * @param data   la data in cui si terrà la seduta (usando LocalDate)
      * @param ora    l'orario di inizio
      * @param luogo  l'aula o l'edificio assegnato
      * @param codice il codice univoco della seduta (es. SED-01)
      * @return l'oggetto SedutaDiLaurea appena creato
      */
     @SuppressWarnings("java:S106")
-    public SedutaDiLaurea inserisciSeduta(Date data, String ora, String luogo, String codice) {
+    public SedutaDiLaurea inserisciSeduta(LocalDate data, String ora, String luogo, String codice) {
         // Log di sistema per tracciare la creazione in memoria
         System.out.println("Nuova seduta creata il " + data + " in " + luogo);
 

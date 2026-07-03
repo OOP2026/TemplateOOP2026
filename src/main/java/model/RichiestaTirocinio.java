@@ -1,6 +1,6 @@
 package model;
 
-import java.util.Date;
+import java.time.LocalDate; // FIX
 
 /**
  * Rappresenta la richiesta formale inviata da uno studente per partecipare a un tirocinio.
@@ -17,7 +17,7 @@ public class RichiestaTirocinio {
     /**
      * La data esatta in cui lo studente ha sottomesso la richiesta nel sistema.
      */
-    protected Date data;
+    protected LocalDate data; // FIX: Aggiornato tipo variabile
 
     /**
      * Lo studente che si candida per svolgere il tirocinio.
@@ -44,7 +44,7 @@ public class RichiestaTirocinio {
      * @param docente   il professore a cui è indirizzata la richiesta
      * @param tirocinio il tirocinio specifico scelto dallo studente
      */
-    public RichiestaTirocinio(Date data, Studente studente, Docente docente, Tirocinio tirocinio) {
+    public RichiestaTirocinio(LocalDate data, Studente studente, Docente docente, Tirocinio tirocinio) {
         // Regola di base: la richiesta appena creata è sempre in attesa
         this.stato = StatoRichiesta.IN_ATTESA;
 
@@ -66,11 +66,11 @@ public class RichiestaTirocinio {
         this.stato = stato;
     }
 
-    public Date getData() {
+    public LocalDate getData() {
         return data;
     }
 
-    public void setData(Date data) {
+    public void setData(LocalDate data) {
         this.data = data;
     }
 

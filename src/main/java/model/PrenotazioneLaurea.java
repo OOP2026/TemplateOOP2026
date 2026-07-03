@@ -1,6 +1,6 @@
 package model;
 
-import java.util.Date;
+import java.time.LocalDate; // FIX
 
 /**
  * Rappresenta la prenotazione effettiva di uno studente a una seduta di laurea.
@@ -32,7 +32,7 @@ public class PrenotazioneLaurea {
     /**
      * La data esatta in cui lo studente ha effettuato la richiesta nel sistema.
      */
-    private Date dataPrenotazione;
+    private LocalDate dataPrenotazione; // FIX: Aggiornato tipo variabile
 
     /**
      * Costruttore della Prenotazione di Laurea.
@@ -45,7 +45,7 @@ public class PrenotazioneLaurea {
      * @param seduta           la seduta d'esame selezionata
      * @param dataPrenotazione il giorno in cui viene registrata la prenotazione
      */
-    public PrenotazioneLaurea(Studente studente, Tesi tesi, SedutaDiLaurea seduta, Date dataPrenotazione) {
+    public PrenotazioneLaurea(Studente studente, Tesi tesi, SedutaDiLaurea seduta, LocalDate dataPrenotazione) {
         // Ogni nuova prenotazione parte sempre in attesa di elaborazione
         this.stato = StatoLaurea.IN_ATTESA;
 
@@ -59,11 +59,11 @@ public class PrenotazioneLaurea {
     // Metodi di accesso standard per leggere e aggiornare le informazioni della prenotazione
     // (ad esempio, quando il coordinatore decide di cambiare lo stato da IN_ATTESA ad APPROVATA)
 
-    public Date getDataPrenotazione() {
+    public LocalDate getDataPrenotazione() {
         return dataPrenotazione;
     }
 
-    public void setDataPrenotazione(Date dataPrenotazione) {
+    public void setDataPrenotazione(LocalDate dataPrenotazione) {
         this.dataPrenotazione = dataPrenotazione;
     }
 
