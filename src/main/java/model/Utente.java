@@ -1,17 +1,33 @@
 package model;
 
-import java.util.ArrayList;
-
+/**
+ * Superclasse che rappresenta un utente generico del nostro gestionale universitario.
+ * Evita di farci riscrivere email e nome mille volte per Studente, Docente e Coordinatore.
+ */
 public class Utente {
-    private String login;
-    private String password;
+    protected String username;
+    protected String password;
+    protected String email;
+    protected String nome;
+    protected String cognome;
 
-    public Utente(String login, String password) {
-        this.login = login;
+    /**
+     * Costruttore base.
+     * Usato dalle classi figlie tramite il comando "super(...)".
+     */
+    public Utente(String username, String password, String email, String nome, String cognome){
+        this.username = username;
         this.password = password;
+        this.email = email;
+        this.nome = nome;
+        this.cognome = cognome;
     }
 
-    public boolean login(String login, String password) {
-        return ( login.equals(this.login) && password.equals(this.password));
+    /**
+     * Ritorna lo username usato per fare l'accesso.
+     * @return username in formato stringa
+     */
+    public String getUsername() {
+        return username;
     }
 }
