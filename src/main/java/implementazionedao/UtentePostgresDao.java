@@ -14,15 +14,21 @@ public class UtentePostgresDao implements UtenteDAO {
     /**
      * Verifica le credenziali al login e, se corrette, popola la lista userData
      * con tutti i dati anagrafici e il ruolo per istanziare l'utente corretto.
+     * Invece di usare il generico "SELECT *", chiediamo al database solo ed esclusivamente
+     * le colonne che ci servono, accontentando SonarQube e migliorando le prestazioni.
      * * @return true se username e password matchano, false altrimenti
      */
     @Override
     public boolean loginDB(String username, String password, ArrayList<String> userData) throws SQLException {
-        String query = "SELECT * FROM utente WHERE username = ? AND password = ?";
+        // FIX SONAR: Elenchiamo esplicitamente le colonne richieste invece dell'asterisco
+        String query = "SELECT ruolo, email, nome, cognome, matricola, ssn FROM utente WHERE username = ? AND password = ?";
+
         try (Connection conn = ConnessioneDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
+
             pstmt.setString(1, username);
             pstmt.setString(2, password);
+
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                     userData.add(rs.getString("ruolo"));
@@ -47,6 +53,7 @@ public class UtentePostgresDao implements UtenteDAO {
         String query = "INSERT INTO utente (username, password, email, nome, cognome, ruolo, matricola, ssn) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = ConnessioneDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
+
             pstmt.setString(1, dati.getUsername());
             pstmt.setString(2, dati.getPassword());
             pstmt.setString(3, dati.getEmail());
@@ -55,11 +62,17 @@ public class UtentePostgresDao implements UtenteDAO {
             pstmt.setString(6, dati.getRuolo());
 
             // Se è un docente non ha matricola, se è studente non ha SSN
-            if (dati.getMatricola() == null || dati.getMatricola().trim().isEmpty()) pstmt.setNull(7, java.sql.Types.VARCHAR);
-            else pstmt.setString(7, dati.getMatricola());
+            if (dati.getMatricola() == null || dati.getMatricola().trim().isEmpty()) {
+                pstmt.setNull(7, java.sql.Types.VARCHAR);
+            } else {
+                pstmt.setString(7, dati.getMatricola());
+            }
 
-            if (dati.getSsn() == null || dati.getSsn().trim().isEmpty()) pstmt.setNull(8, java.sql.Types.VARCHAR);
-            else pstmt.setString(8, dati.getSsn());
+            if (dati.getSsn() == null || dati.getSsn().trim().isEmpty()) {
+                pstmt.setNull(8, java.sql.Types.VARCHAR);
+            } else {
+                pstmt.setString(8, dati.getSsn());
+            }
 
             pstmt.executeUpdate();
         }

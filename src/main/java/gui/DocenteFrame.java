@@ -77,8 +77,8 @@ public class DocenteFrame extends JFrame {
     }
 
     /**
-     * Associa al bottone l'azione per inserire nel database l'argomento di tirocinio[cite: 540].
-     * Distingue automaticamente tra tirocinio interno o esterno [cite: 541] in base alla checkbox.
+     * Associa al bottone l'azione per inserire nel database l'argomento di tirocinio.
+     * Distingue automaticamente tra tirocinio interno o esterno in base alla checkbox.
      */
     private void inizializzaListenerAggiungiTirocinio() {
         btnAggiungiTirocinio.addActionListener(e -> {
@@ -115,7 +115,7 @@ public class DocenteFrame extends JFrame {
 
     /**
      * Associa l'azione al bottone di approvazione. Apre un popup che chiede
-     * al professore se vuole ACCETTARE o RIFIUTARE la richiesta del ragazzo[cite: 544].
+     * al professore se vuole ACCETTARE o RIFIUTARE la richiesta del ragazzo.
      */
     private void inizializzaListenerApprovaRichiesta() {
         btnApprovaRichiesta.addActionListener(e -> {
@@ -154,7 +154,7 @@ public class DocenteFrame extends JFrame {
 
     /**
      * Come sopra, ma serve per valutare l'elaborato finale (tesi).
-     * Il professore può guardarla e approvarla (o rifiutarla)[cite: 549].
+     * Il professore può guardarla e approvarla (o rifiutarla).
      */
     private void inizializzaListenerApprovaTesi() {
         btnApprovaTesi.addActionListener(e -> {
@@ -182,7 +182,7 @@ public class DocenteFrame extends JFrame {
     }
 
     /**
-     * Ripopola la tabella con le richieste in attesa mandate dagli studenti[cite: 544].
+     * Ripopola la tabella con le richieste in attesa mandate dagli studenti.
      */
     private void aggiornaTabellaRichieste() {
         try {

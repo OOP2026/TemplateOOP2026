@@ -23,7 +23,7 @@ public class ConnessioneDatabase {
 
     /**
      * Stabilisce la connessione col DB pescando la password dalle variabili di sistema.
-     * Questa è una chicca di sicurezza: non scriviamo la password in chiaro nel codice!
+     * Questa è una chicca di sicurezza: non scriviamo la password in chiaro nel codice.
      * * @return L'oggetto Connection per lanciare le query
      * @throws SQLException Se il DB è spento, irraggiungibile o manca la password
      */
