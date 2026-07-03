@@ -1,6 +1,7 @@
 package model;
 
-import java.time.LocalDate; // FIX: Importiamo LocalDate al posto di util.Date
+import java.time.LocalDate;
+import java.time.ZoneId; // FIX SONAR: Importiamo ZoneId per specificare il fuso orario
 
 /**
  * The type Main.
@@ -19,18 +20,18 @@ public class Main {
 
 		Tirocinio tirocinio1 = d.aggiungiTirocinio(1, "Esperienza Java");
 
-		// FIX: Sostituito new Date() con LocalDate.now()
-		RichiestaTirocinio req = s.richiediTirocinio(d, tirocinio1, LocalDate.now());
+		// FIX SONAR: Aggiunto ZoneId.systemDefault() per esplicitare il fuso orario
+		RichiestaTirocinio req = s.richiediTirocinio(d, tirocinio1, LocalDate.now(ZoneId.systemDefault()));
 		d.valutaRichiesta(req, true);
 
-		// FIX: Sostituito new Date() con LocalDate.now()
-		SedutaDiLaurea sed = c.inserisciSeduta(LocalDate.now(), "09:00", "Aula Magna", "S01");
+		// FIX SONAR: Aggiunto ZoneId.systemDefault()
+		SedutaDiLaurea sed = c.inserisciSeduta(LocalDate.now(ZoneId.systemDefault()), "09:00", "Aula Magna", "S01");
 		c.aggiungiDocenteACommissione(d, sed);
 
 		Tesi tesi = s.caricaTesi("Titolo Tesi", "Desktop/tesi.pdf");
 
-		// FIX: Sostituito new Date() con LocalDate.now()
-		PrenotazioneLaurea prenotazione = s.prenotaSedutaLaurea(s, tesi, sed, LocalDate.now());
+		// FIX SONAR: Aggiunto ZoneId.systemDefault()
+		PrenotazioneLaurea prenotazione = s.prenotaSedutaLaurea(s, tesi, sed, LocalDate.now(ZoneId.systemDefault()));
 		d.valutaTesi(tesi, true);
 
 		if (tesi.getStato() == StatoTesi.ACCETTATO) {
